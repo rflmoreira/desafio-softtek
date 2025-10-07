@@ -1,0 +1,56 @@
+<main>
+  <h1>Catálogo de Cursos</h1>
+
+  <section class="form-container">
+    <h2>Cadastrar Novo Curso</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <input formControlName="titulo" placeholder="Título do Curso" aria-label="Título do Curso">
+      <div *ngIf="form.get('titulo')?.invalid && form.get('titulo')?.touched" class="error-message">
+        Título é obrigatório.
+      </div>
+
+      <div>
+        <label for="categoria" class="form-label">Categoria</label>
+        <select id="categoria" formControlName="categoria" aria-label="Categoria">
+          <option value="" disabled selected>Selecione uma categoria</option>
+          <option value="Frontend">Frontend</option>
+          <option value="Backend">Backend</option>
+          <option value="Fullstack">Fullstack</option>
+          <option value="DevOps">DevOps</option>
+        </select>
+      </div>
+      <div *ngIf="form.get('categoria')?.invalid && form.get('categoria')?.touched" class="error-message">
+        Categoria é obrigatória.
+      </div>
+
+      <input formControlName="cargaHoraria" type="number" placeholder="Carga Horária" aria-label="Carga Horária">
+      <div *ngIf="form.get('cargaHoraria')?.invalid && form.get('cargaHoraria')?.touched" class="error-message">
+        Carga horária deve ser maior que 0.
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">Salvar</button>
+    </form>
+  </section>
+
+  <section class="list-container">
+    <h2>Cursos Disponíveis</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Categoria</th>
+          <th>Carga Horária</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let course of courses$ | async">
+          <td>{{ course.id }}</td>
+          <td>{{ course.titulo }}</td>
+          <td>{{ course.categoria }}</td>
+          <td>{{ course.cargaHoraria }}h</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
